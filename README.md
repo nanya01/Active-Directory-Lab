@@ -242,37 +242,3 @@ After fixing the inheritance issue, I signed in with an HR account on the client
 
 *Network Error: an HR user is denied access to the Finance folder*
 
-## Next Step: From Active Directory to Azure (AZ-104)
-
-With the on-premises AD lab complete, the next step is the Azure Administrator exam (AZ-104). Its identity and governance domain builds directly on what I practised here, but the tooling changes: Microsoft Entra ID (formerly Azure AD) is a cloud identity service, not a replacement for a domain controller.
-
-### How the AD lab maps to Azure
-
-| **In Active Directory (this lab)**                       | **In Azure / Microsoft Entra ID**                                                                                                                                                                                                             | **Why it matters for AZ-104**                                            |
-|----------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| Domain and forest                                        | Entra tenant (the directory). Each Azure subscription trusts one tenant for identity.                                                                                                                                                         | Understand tenants, subscriptions and how they relate.                   |
-| Users and groups in Active Directory Users and Computers | Entra users, groups (assigned or dynamic membership) and guest (external) users.                                                                                                                                                              | Create and manage users, groups, licenses and external users.            |
-| Organizational Units                                     | No OUs. Use groups and administrative units for identities; management groups, subscriptions and resource groups for Azure resources.                                                                                                         | Organize and govern resources at scale.                                  |
-| GPOs (password policy, Control Panel restriction)        | No GPOs. Password and authentication settings (such as self-service password reset), Conditional Access and Intune cover users and devices; Azure Policy governs resources.                                                                   | Configure SSPR; use Azure Policy for governance.                         |
-| NTFS and share permissions (Finance-Team access)         | Azure role-based access control (RBAC): role assignments at management group, subscription, resource group or resource scope.                                                                                                                 | Built-in roles, scopes and reading access assignments.                   |
-| Domain controller, Kerberos and LDAP                     | A managed cloud service with no domain controller to run. Sign-in uses modern protocols such as OAuth 2.0, OpenID Connect and SAML. Microsoft Entra Domain Services offers managed domain join, LDAP and Kerberos when legacy apps need them. | Compare Entra ID with AD DS and know when Entra Domain Services applies. |
-| On-premises directory                                    | Microsoft Entra Connect can sync on-premises AD accounts to Entra ID (hybrid identity).                                                                                                                                                       | Good to know for hybrid environments.                                    |
-
-### What to focus on
-
-The AZ-104 domain “Manage Azure identities and governance” is the one closest to this lab. It covers:
-
-- **Microsoft Entra users and groups:** creating users and groups, managing their properties, licenses, external users and self-service password reset (SSPR).
-- **Access to Azure resources:** built-in roles, assigning roles at different scopes and understanding access assignments.
-- **Subscriptions and governance:** Azure Policy, resource locks, tags, resource groups, management groups and cost management.
-
-> [!NOTE]
-> Exam skills are updated periodically, so check the official AZ-104 study guide on Microsoft Learn before you start and again before you book the exam.
-
-### Hands-on practice
-
-- Create a user and a group in the Microsoft Entra admin center (mirror **Finance-Team**) and add the user to the group.
-- Assign the group the **Reader** role at resource group scope, then sign in as the test user and confirm what it can and cannot do. This is the Azure version of the Finance folder permissions.
-- Enable self-service password reset for a test group.
-- Create a management group and a resource group, add tags, and apply an Azure Policy such as requiring a tag.
-- Optional: read the Microsoft Learn module that compares Microsoft Entra ID with Active Directory DS and covers Entra Domain Services.
