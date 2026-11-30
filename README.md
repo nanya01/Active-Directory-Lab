@@ -242,3 +242,14 @@ After fixing the inheritance issue, I signed in with an HR account on the client
 
 *Network Error: an HR user is denied access to the Finance folder*
 
+# Conclusion
+
+This lab took me from a blank Windows Server to a working Active Directory environment. I installed AD DS and DNS, promoted the server to a domain controller, joined client machines to the domain, and organized users and groups into OUs for Finance, IT and HR. I then used Group Policy to enforce a password policy and restrict Control Panel, and secured departmental file shares with groups and NTFS permissions.
+
+### The most useful lessons came from the problems:
+
+- DNS and networking come first. Most of the early failures traced back to subnet mismatches and DNS settings, not to AD itself.
+- Inheritance can undo your permissions. Adding the right group is not enough if the folder still inherits broader access from its parent, so disable inheritance and test with a user from another department.
+- Always test as a real user. Signing in as an HR user and being denied access to the Finance folder was the only reliable proof that the permissions worked.
+
+**Active Directory matters because it gives an organization one central place to manage identity and access. Users, security settings and permissions are controlled from one location, which keeps a network secure and manageable as it grows.**
